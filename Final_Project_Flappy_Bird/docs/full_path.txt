@@ -1,0 +1,7 @@
+PASS 2000 Hz PDM -> BRAM -> firmware bin 128 -> height 102 -> VGA y=278
+PASS silent input holds the last accepted height
+PASS 2250 Hz moves glider to VGA y=231
+PASS two gates using simulated whistles, score 2
+PASS SW0 changes to buttons, third gate collision freezes score
+PASS reset, score clear and button flight after restart
+PASS 485 VGA frames, 126 processed audio blocks. CPU and AXI timing excluded.

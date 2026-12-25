@@ -1,0 +1,7 @@
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.027s
+
+OK
+Building standalone platform for mb_test
+Building standalone platform for mb_test

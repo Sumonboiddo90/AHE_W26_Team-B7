@@ -1,0 +1,11 @@
+# Microphone and buffering
+
+[Digilent's reference manual, section 14.2](https://digilent.com/reference/_media/reference/programmable-logic/nexys-a7/nexys-a7_rm.pdf) specifies a 1–3.3 MHz microphone clock. The design divides the board's 100 MHz by 50. With channel select low, pdm_capture.v captures M_DATA at the rising edge of the outgoing 2 MHz clock. The internal logic uses a 100 MHz enable. The master XDC maps M_CLK to J5, M_DATA to H5 and M_LRSEL to F5.
+
+The mic target combines hdl/mic_pins.xdc and hdl/mic_led_test.xdc. Press and release BTNC. After settling, record the LED level for ten seconds of quiet, speech, clapping and whistling at a fixed distance. mic_led_test.v measures the absolute deviation from 64 ones per 128 bits. The largest deviation across 2,048 windows drives LED0–3 at 2, 4, 8 and 16 counts. All LEDs lit continuously could indicate stuck data. Inspect M_CLK, bit_valid and pdm_bit before tuning thresholds.
+
+pdm_filter.v uses three cascaded integrators, decimation by 125 and three comb stages with differential delay one. A bit represents +1 or −1. The gain 125³ = 1,953,125 needs 22 signed bits at full scale. The 24-bit integrators wrap deliberately. Comb differences operate at the same width, with staggered computation at the system clock. An arithmetic right shift by six gives about ±30,518 full-scale counts. Saturation guards the signed 16-bit output. No compensation filter is included. Check high-band attenuation and noise on the real microphone.
+
+The nominal PCM rate is 16 kHz. A valid sample should occur every 6,250 clocks. Check external microphone timing, clock-to-data delay and setup and hold in Vivado and on the board. The XDC defines pins and the system clock. Signal integrity and the external timing margin are unmeasured.
+
+sample_buffer.v freezes 1,024 samples while ready is high. The processor presents a 10-bit address and allows one synchronous read before taking the signed low half of the status word. ACK drops ready and blocks refill until ACK clears. Samples arriving during the freeze are discarded and set overrun until reset. This prevents corruption but leaves possible gaps between blocks. Use audio_frontend.v for the combined capture, filter and buffer.

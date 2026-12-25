@@ -1,0 +1,11 @@
+attempt,target,height_min,height_max,valid,frequency_hz,bin,height,correct,noise
+1,low,0,84,,,,,,
+2,middle,85,169,,,,,,
+3,high,170,255,,,,,,
+4,middle,85,169,,,,,,
+5,low,0,84,,,,,,
+6,high,170,255,,,,,,
+7,low,0,84,,,,,,
+8,middle,85,169,,,,,,
+9,high,170,255,,,,,,
+10,low,0,84,,,,,,

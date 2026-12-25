@@ -1,0 +1,14 @@
+Warning: Resizing cell port audio_frontend.buffer_mem.mem.0.0.DIADI from 64 bits to 16 bits.
+Warning: Resizing cell port audio_frontend.buffer_mem.mem.0.0.DIPADIP from 8 bits to 2 bits.
+Warning: Resizing cell port audio_frontend.buffer_mem.mem.0.0.DOADO from 64 bits to 16 bits.
+Warning: Resizing cell port audio_frontend.buffer_mem.mem.0.0.DOBDO from 64 bits to 16 bits.
+Warning: Resizing cell port audio_frontend.buffer_mem.mem.0.0.DOPADOP from 8 bits to 2 bits.
+Warning: Resizing cell port audio_frontend.buffer_mem.mem.0.0.DOPBDOP from 8 bits to 2 bits.
+Warning: Resizing cell port audio_frontend.buffer_mem.mem.0.0.WEA from 4 bits to 2 bits.
+Warning: Resizing cell port team_top.audio.buffer_mem.mem.0.0.DIADI from 64 bits to 16 bits.
+Warning: Resizing cell port team_top.audio.buffer_mem.mem.0.0.DIPADIP from 8 bits to 2 bits.
+Warning: Resizing cell port team_top.audio.buffer_mem.mem.0.0.DOADO from 64 bits to 16 bits.
+Warning: Resizing cell port team_top.audio.buffer_mem.mem.0.0.DOBDO from 64 bits to 16 bits.
+Warning: Resizing cell port team_top.audio.buffer_mem.mem.0.0.DOPADOP from 8 bits to 2 bits.
+Warning: Resizing cell port team_top.audio.buffer_mem.mem.0.0.DOPBDOP from 8 bits to 2 bits.
+Warning: Resizing cell port team_top.audio.buffer_mem.mem.0.0.WEA from 4 bits to 2 bits.
