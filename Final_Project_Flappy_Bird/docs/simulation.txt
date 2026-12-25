@@ -1,0 +1,77 @@
+tb/tb_button_debounce.v
+PASS debounce
+tb/tb_button_debounce.v:21: $finish called at 190000 (1ps)
+tb/tb_control_register.v
+PASS control
+tb/tb_control_register.v:16: $finish called at 40000 (1ps)
+tb/tb_controls_test.v
+PASS physical input logic: bounce, multi-press, SW0 and LED order
+tb/tb_controls_test.v:25: $finish called at 560000 (1ps)
+tb/tb_game_logic.v
+PASS game movement, limits, collision, freeze, restart, score, mode
+tb/tb_game_logic.v:50: $finish called at 4670000 (1ps)
+tb/tb_height.v
+PASS all 256 height codes
+tb/tb_height.v:28: $finish called at 2600000 (1ps)
+tb/tb_mic_led_test.v
+PASS mic_led_test
+tb/tb_mic_led_test.v:21: $finish called at 256065000 (1ps)
+tb/tb_pdm_capture.v
+PASS pdm_capture
+tb/tb_pdm_capture.v:17: $finish called at 10020000 (1ps)
+tb/tb_pdm_filter.v
+PASS pdm_filter
+tb/tb_pdm_filter.v:23: $finish called at 75020000 (1ps)
+tb/tb_sample_buffer.v
+PASS sample_buffer
+tb/tb_sample_buffer.v:37: $finish called at 41110000 (1ps)
+tb/tb_team.v
+PASS GPIO frame read, release, mode and height
+tb/tb_team.v:36: $finish called at 20630000 (1ps)
+tb/tb_tone.v
+Synthetic PDM 1000 Hz: C peak 64, HLS C++ peak 64, height 0, valid 1
+Synthetic PDM 2000 Hz: C peak 128, HLS C++ peak 128, height 102, valid 1
+Synthetic PDM 3000 Hz: C peak 192, HLS C++ peak 192, height 204, valid 1
+tb/tb_vga_controller.v
+PASS VGA 800x525, 4 clocks/pixel, active 640x480, sync, blanking, wrap
+tb/tb_vga_controller.v:27: $finish called at 16800010000 (1ps)
+Input frequency: 1000 Hz
+Expected bin: 64
+Detected bin: 64
+Detected frequency: 1000 Hz
+PASS
+
+Input frequency: 2000 Hz
+Expected bin: 128
+Detected bin: 128
+Detected frequency: 2000 Hz
+PASS
+
+Input frequency: 3000 Hz
+Expected bin: 192
+Detected bin: 192
+Detected frequency: 3000 Hz
+PASS
+
+case 0 expected 64 actual 64
+case 1 expected 128 actual 128
+case 2 expected 192 actual 192
+case 3 expected 224 actual 224
+case 4 expected 63 actual 63
+case 5 expected 225 actual 225
+case 6 expected 32 actual 32
+case 7 expected 113 actual 113
+case 8 expected 165 actual 165
+case 9 expected 397 actual 397
+case 10 expected 128 actual 128
+case 11 expected 128 actual 128
+case 12 expected 128 actual 128
+case 13 expected 8 actual 8
+case 14 expected 0 actual 0
+case 15 expected 0 actual 0
+case 16 expected 84 actual 84
+case 17 expected 176 actual 176
+case 18 expected 160 actual 160
+PASS: 19 host vectors, C and HLS C++ vs NumPy
+PASS 100 paired peak checks plus warm-up, timer wrap and six fault cases (host model only)
+PASS Week 2 Tcl command order and stop on C simulation error (mock commands only)

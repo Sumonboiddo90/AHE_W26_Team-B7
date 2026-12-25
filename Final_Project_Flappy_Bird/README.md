@@ -1,127 +1,41 @@
 # Whistle-Controlled Flappy Bird on Nexys A7
 
-## 1. Project Information
+Team B7 · Hochschule Hamm-Lippstadt · Advanced Hardware Engineering
+Team members: Sumon Boiddo and Md.Tawhidur Rahman Tuhin
+Supervisor: Prof. Dr.-Ing. Ali Hayek
 
-- University: Hochschule Hamm-Lippstadt (HSHL)
-- Course: Advanced Hardware Engineering
-- Supervisor: Prof. Dr.-Ing. Ali Hayek
-- Team: B7
-- Platform: Nexys A7-100T FPGA
-- Status: Week 1 - In Progress
+**Vivado generated five standalone bitstreams. Physical tests are pending.** See [local verification](docs/local.md) for HLS and MicroBlaze status. A short [VGA recording](docs/B7_simulation.mp4) comes from registered RTL outputs, with the C application running on a host. No physical whistle or board recording is claimed.
 
-## 2. Project Overview
+## Windows build
 
-This project aims to implement a whistle-controlled Flappy Bird game on an FPGA using VGA display, an onboard PDM microphone, MicroBlaze and an HLS FFT hardware accelerator.
+Extract the entire project to a short new folder such as C:\B7. Run **Run_B7.cmd** from Final_Project_Flappy_Bird. This requires Python 3.9+ and AMD 2025.2 tools with Artix-7 support. The driver creates a fresh run directory, checks for outputs, and saves logs in B7_results.zip. It does not program the board, upload data or edit previous projects. Some stages can take hours. The old Week2_check.cmd remains a separate, smaller test of only the original FFT.
 
-The game supports two control modes:
+See the [build guide](docs/build.md) for directory names and recovery. Main design choices are in the [technical report](docs/B7_report.pdf) and [editable text](docs/final_report.md). Use the [plan](docs/plan.md) for the proposed two-person split, dates and approval status. The original interface proposal and its four-person history are preserved [here](docs/interface_contract.md).
 
-- Microphone-based whistle control
-- Button-based fallback control
+## Play
 
-## 3. Team Members and Responsibilities
+Control a paper glider through moving gates. BTNU raises the glider, BTND lowers it, and BTNC restarts. Eight indicators at the top left show the score in binary, with the least significant bit on the right. A red border means game over. The standalone game works without a processor. In the integrated design SW0 selects buttons (0) or whistle input (1). The whistle path needs running firmware.
 
-| Member | Responsibility |
+## Evidence and tools
+
+| Topic | Files |
 |---|---|
-| Sumon Boiddo | HLS FFT, integration, GitHub and coordination |
-| Md Ratul Ahmed Alvi | VGA controller and game logic |
-| Md Wasib Kamal Nirjon | Microphone, PDM filter and MicroBlaze FFT |
-| Md. Tawhidur Tuhin | Testing and performance measurements |
+| Original FFT | [Week 2 evidence](docs/week2.md), [original screenshot](docs/Week2_FFT_CSimulation_PASS.png) |
+| Host tests | [Icarus and FFT log](docs/simulation.txt), [integrated test](docs/full_path.txt), [reference table](docs/fft_results.md) |
+| Display and audio | [Display](docs/display.md), [microphone](docs/audio.md), [detection](docs/fft_testing.md) |
+| Resource estimates | [Yosys scope and commands](docs/xc7.md), [cell counts](docs/xc7_estimates.csv) |
+| Board measurements | [Benchmark](docs/benchmark.md), [hardware record](docs/hardware.csv), [whistle trials](docs/whistle_trials.csv) |
+| Presentation | [Demo and speaker outline](docs/demo.md) |
 
-## 4. Project Objectives
+On Linux or WSL, from this directory, run the following checks separately.
 
-- Develop a Flappy Bird game using FPGA hardware.
-- Display the game on a VGA monitor.
-- Implement button-based game control.
-- Capture audio using the onboard PDM microphone.
-- Detect whistle frequency using a 1024-point FFT.
-- Develop an HLS FFT hardware accelerator.
-- Compare software and hardware FFT performance.
-- Demonstrate the integrated system.
+~~~bash
+bash tb/check.sh
+python3 tb/test_build.py
+bash tb/full_path.sh --extended
+python3 tb/check_xc7.py
+~~~
 
-## 5. Hardware Requirements
+The first two use Icarus Verilog 12, GCC/G++, Tcl 8.6, Python 3 and NumPy. The full path also needs Verilator 5, Make and a C++ compiler. The final check uses Yosys and Berkeley ABC. See docs/build.md for optional video rendering. The source folders hdl, sw, hls, bench, tb, scripts and tcl contain RTL and XDC, firmware, the accelerator, a measurement app, tests, build automation and AMD Tcl respectively.
 
-- Nexys A7-100T FPGA board
-- VGA monitor
-- VGA cable
-- USB programming cable
-- Laptop or desktop computer
-- Active VGA-to-HDMI adapter (if required)
-
-## 6. Software Requirements
-
-- AMD Vivado
-- AMD Vitis
-- Vitis HLS
-- VHDL
-- C/C++
-- GitHub
-
-## 7. Proposed System Architecture
-
-Microphone -> PDM-to-PCM Filter -> Sample Buffer
--> FFT -> Peak Detection -> Control Register
--> Game Logic -> VGA Display
-
-Button control provides an alternative input to the
-same game logic.
-
-## 8. Repository Structure
-
-| Folder | Purpose |
-|---|---|
-| hdl/ | Hardware design sources |
-| sw/ | MicroBlaze software |
-| hls/ | HLS FFT accelerator |
-| tb/ | Testbenches and test vectors |
-| tcl/ | Reproducible build scripts |
-| docs/ | Documentation and reports |
-
-## 9. Weekly Workplan
-
-| Week | Date | Main Milestone |
-|---|---|---|
-| Week 1 | 17-23 Dec | Repository, interfaces and initial hardware tests |
-| Week 2 | 24-30 Dec | Simulation and FFT verification |
-| Week 3 | 31 Dec-6 Jan | HLS synthesis and audio-game integration |
-| Week 4 | 7-13 Jan | Final integration and performance comparison |
-| Week 5 | 14-20 Jan | Submission and presentation preparation |
-
-## 10. Week 1 Progress
-
-- [ ] Repository setup
-- [ ] Project folder structure
-- [ ] Interface contract agreement
-- [ ] Supervisor approval follow-up
-- [ ] VGA and button-controlled game test
-- [ ] Microphone bit-count test
-- [ ] Test plan and button debounce testbench
-
-## 11. Performance Evaluation
-
-The software FFT and HLS FFT accelerator will be
-compared using the same reference sample buffer.
-
-| Measurement | Software FFT | HLS FFT |
-|---|---|---|
-| Time per frame | Pending | Pending |
-| Maximum update rate | Pending | Pending |
-| LUT | Pending | Pending |
-| FF | Pending | Pending |
-| DSP | Pending | Pending |
-| BRAM | Pending | Pending |
-
-## 12. Important Dates
-
-- Microphone decision gate: 6 January 2027
-- Project submission: 14 January 2027
-- Final presentation: 21 January 2027
-
-## 13. Current Status
-
-The project is currently in Week 1.
-
-The repository, interface contract and initial
-hardware development are being prepared.
-
-Implementation and performance results will be
-updated after successful testing.
+See [Windows results and remaining checks](docs/local.md) and [viva practice](docs/viva.md).

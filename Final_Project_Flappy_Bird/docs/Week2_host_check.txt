@@ -1,0 +1,45 @@
+Week 2 | Offline verification of B7_Week2_verified.zip
+Both original FFT files match the uploaded sources byte for byte.
+Host C++ run. Vitis HLS C simulation and synthesis were not run here.
+g++ (Debian 14.2.0-19) 14.2.0
+Original tests
+Input frequency: 1000 Hz
+Expected bin: 64
+Detected bin: 64
+Detected frequency: 1000 Hz
+PASS
+
+Input frequency: 2000 Hz
+Expected bin: 128
+Detected bin: 128
+Detected frequency: 2000 Hz
+PASS
+
+Input frequency: 3000 Hz
+Expected bin: 192
+Detected bin: 192
+Detected frequency: 3000 Hz
+PASS
+
+Week2_check 19-vector testbench, top whistle_fft
+Vector 0: expected 64, got 64
+Vector 1: expected 128, got 128
+Vector 2: expected 192, got 192
+Vector 3: expected 224, got 224
+Vector 4: expected 63, got 63
+Vector 5: expected 225, got 225
+Vector 6: expected 32, got 32
+Vector 7: expected 113, got 113
+Vector 8: expected 165, got 165
+Vector 9: expected 397, got 397
+Vector 10: expected 128, got 128
+Vector 11: expected 128, got 128
+Vector 12: expected 128, got 128
+Vector 13: expected 8, got 8
+Vector 14: expected 0, got 0
+Vector 15: expected 0, got 0
+Vector 16: expected 84, got 84
+Vector 17: expected 176, got 176
+Vector 18: expected 160, got 160
+19/19 PASS
+PASS Week 2 Tcl command order and stop on C simulation error (mock commands only)
