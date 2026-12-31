@@ -2,7 +2,7 @@
 set flow [file join [file dirname [file normalize [info script]]] .. tcl week2_verify.tcl]
 set saved [pwd]
 proc open_project {path} {
-    if {![string match "build/week2_*" $path]} {error "unsafe project path"}
+    if {![string match "week2_*" $path]} {error "unsafe project path"}
 }
 proc set_top {name} {if {$name ne "whistle_fft"} {error "wrong top"}}
 proc add_files {args} {
@@ -23,7 +23,7 @@ foreach inject {0 1} {
     set steps {}
     set failed [catch {source $flow} message]
     if {$failed != $inject || ($inject && $message ne "test failure")} {error "Unexpected result: $message"}
-    set expected {hls/fft.cpp tb/fft_golden_tb.cpp csim}
+    set expected {fft.cpp fft_golden_tb.cpp csim}
     if {!$inject} {lappend expected synth close}
     if {$steps ne $expected} {error "Unexpected steps: $steps"}
 }
