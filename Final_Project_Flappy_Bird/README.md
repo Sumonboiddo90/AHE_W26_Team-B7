@@ -1,7 +1,7 @@
 # Whistle-Controlled Flappy Bird on Nexys A7
 
 Team B7 · Hochschule Hamm-Lippstadt · Advanced Hardware Engineering
-Team members: Sumon Boiddo and Md.Tawhidur Rahman Tuhin
+Team members: Sumon Boiddo and Md.Tawhidur Rahman Tuhin  
 Supervisor: Prof. Dr.-Ing. Ali Hayek
 
 **Vivado generated five standalone bitstreams. Physical tests are pending.** See [local verification](docs/local.md) for HLS and MicroBlaze status. A short [VGA recording](docs/B7_simulation.mp4) comes from registered RTL outputs, with the C application running on a host. No physical whistle or board recording is claimed.
